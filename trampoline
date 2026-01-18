@@ -1,0 +1,21 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class trampoline : MonoBehaviour
+
+{
+    public float ForceJump = 10.0f;
+    void OnTriggerEnter(Collider other)
+    {
+        other.GetComponent<Jump>().jumpStrength = ForceJump;
+        
+    }
+    void OnTriggerExit(Collider other)
+    {
+        other.GetComponent<Jump>().jumpStrength = 5;
+    }
+
+
+
+}
